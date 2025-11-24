@@ -1,6 +1,4 @@
-def main():
-    print("Hello from subnet-calc!")
-
+from subnet_calc import main
 
 if __name__ == "__main__":
     main()
