@@ -8,6 +8,7 @@ type SubnetInfo struct {
 	LastHost     string `json:"last_host"`
 	UsableHosts  uint64 `json:"usable_hosts"`
 	PrefixLength int    `json:"prefix_length"`
+	SubnetMask   string `json:"subnet_mask"`
 	IsIPv6       bool   `json:"is_ipv6"`
 }
 

@@ -4,7 +4,7 @@ A comprehensive IP subnet calculator supporting IPv4/IPv6, CIDR calculations, su
 
 ## Features
 
-- **IPv4 and IPv6 Support**: Calculate subnet information for both IPv4 and IPv6 networks
+- **IPv4 and IPv6 Support**: Calculate subnet information (including subnet mask) for both IPv4 and IPv6 networks
 - **Subnet Splitting**: Split networks into smaller subnets with specified prefix lengths
 - **Overlap Detection**: Check if two networks overlap
 - **Host Calculation**: Calculate required subnet size for a given number of hosts
@@ -107,6 +107,7 @@ subnet-calc 192.168.1.0/24 --table
 ```bash
 $ subnet-calc 192.168.1.0/24
 Network: 192.168.1.0/24
+Subnet Mask: 255.255.255.0
 Broadcast: 192.168.1.255
 First Host: 192.168.1.1
 Last Host: 192.168.1.254
@@ -118,6 +119,7 @@ Usable Hosts: 254
 ```bash
 $ subnet-calc 192.168.1.0/24 --split /26
 Network: 192.168.1.0/24
+Subnet Mask: 255.255.255.0
 Broadcast: 192.168.1.255
 First Host: 192.168.1.1
 Last Host: 192.168.1.254
@@ -153,6 +155,7 @@ $ subnet-calc 192.168.1.0/24 --format json
     "last_host": "192.168.1.254",
     "usable_hosts": 254,
     "prefix_length": 24,
+    "subnet_mask": "255.255.255.0",
     "is_ipv6": false
   }
 }

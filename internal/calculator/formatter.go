@@ -52,6 +52,7 @@ func (f *Formatter) formatText(data *OutputData) (string, error) {
 	if data.SubnetInfo != nil {
 		info := data.SubnetInfo
 		output.WriteString(fmt.Sprintf("Network: %s/%d\n", info.Network, info.PrefixLength))
+		output.WriteString(fmt.Sprintf("Subnet Mask: %s\n", info.SubnetMask))
 		output.WriteString(fmt.Sprintf("Broadcast: %s\n", info.Broadcast))
 		output.WriteString(fmt.Sprintf("First Host: %s\n", info.FirstHost))
 		output.WriteString(fmt.Sprintf("Last Host: %s\n", info.LastHost))
@@ -103,6 +104,7 @@ func (f *Formatter) formatTable(data *OutputData) (string, error) {
 
 		tableData := [][]string{
 			{"Network", fmt.Sprintf("%s/%d", info.Network, info.PrefixLength)},
+			{"Subnet Mask", info.SubnetMask},
 			{"Broadcast", info.Broadcast},
 			{"First Host", info.FirstHost},
 			{"Last Host", info.LastHost},

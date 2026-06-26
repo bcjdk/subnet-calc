@@ -4,7 +4,7 @@ A comprehensive IP subnet calculator supporting IPv4/IPv6, CIDR calculations, su
 
 ## Features
 
-- **Subnet Information**: Calculate network, broadcast, host ranges, and usable hosts
+- **Subnet Information**: Calculate network, subnet mask, broadcast, host ranges, and usable hosts
 - **Subnet Splitting**: Split networks into smaller subnets
 - **Multiple Formats**: Output as text, formatted table, or JSON
 - **IPv4/IPv6 Support**: Handle both IPv4 and IPv6 networks
@@ -34,6 +34,7 @@ subnet-calc 192.168.1.0/24
 
 # Output:
 # Network: 192.168.1.0/24
+# Subnet Mask: 255.255.255.0
 # Broadcast: 192.168.1.255
 # First Host: 192.168.1.1
 # Last Host: 192.168.1.254
@@ -48,6 +49,7 @@ subnet-calc 192.168.1.0/24 --split /26
 
 # Output:
 # Network: 192.168.1.0/24
+# Subnet Mask: 255.255.255.0
 # Broadcast: 192.168.1.255
 # First Host: 192.168.1.1
 # Last Host: 192.168.1.254

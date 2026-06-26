@@ -44,6 +44,7 @@ func (c *Calculator) calculateIPv4Info(network *net.IPNet, info *SubnetInfo) {
 		broadcast[i] |= ^network.Mask[i]
 	}
 	info.Broadcast = broadcast.String()
+	info.SubnetMask = net.IP(network.Mask).String()
 
 	// Calculate hosts
 	if prefixLen >= 31 {
@@ -81,6 +82,7 @@ func (c *Calculator) calculateIPv6Info(network *net.IPNet, info *SubnetInfo) {
 		broadcast[i] |= ^network.Mask[i]
 	}
 	info.Broadcast = broadcast.String()
+	info.SubnetMask = net.IP(network.Mask).String()
 
 	if prefixLen == 128 {
 		// /128 network - single host

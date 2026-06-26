@@ -69,6 +69,7 @@ def calculate_subnet_info(cidr: str, force_ipv6: bool = False) -> Dict[str, Any]
         "last_host": str(last_host),
         "usable_hosts": usable_hosts,
         "prefix_length": network.prefixlen,
+        "subnet_mask": str(network.netmask),
     }
 
 
@@ -261,6 +262,7 @@ def format_output(
         network_str = f"{info['network']}/{info['prefix_length']}"
         values = [
             network_str,
+            info["subnet_mask"],
             info["broadcast"],
             info["first_host"],
             info["last_host"],
@@ -274,6 +276,7 @@ def format_output(
         output = []
         output.append("+" + "-" * (total_width - 2) + "+")
         output.append(f"| {'Network':<15} | {network_str:<{value_width}} |")
+        output.append(f"| {'Subnet Mask':<15} | {info['subnet_mask']:<{value_width}} |")
         output.append(f"| {'Broadcast':<15} | {info['broadcast']:<{value_width}} |")
         output.append(f"| {'First Host':<15} | {info['first_host']:<{value_width}} |")
         output.append(f"| {'Last Host':<15} | {info['last_host']:<{value_width}} |")
@@ -304,6 +307,7 @@ def format_output(
     else:  # text format
         output = []
         output.append(f"Network: {info['network']}/{info['prefix_length']}")
+        output.append(f"Subnet Mask: {info['subnet_mask']}")
         output.append(f"Broadcast: {info['broadcast']}")
         output.append(f"First Host: {info['first_host']}")
         output.append(f"Last Host: {info['last_host']}")
