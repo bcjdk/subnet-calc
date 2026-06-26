@@ -92,7 +92,7 @@ vet: ## Run go vet
 
 install: build ## Install the binary
 	@echo "Installing $(BINARY_NAME)..."
-	cp $(BUILD_DIR)/$(BINARY_NAME) $(GOPATH)/bin/
+	cp $(BUILD_DIR)/$(BINARY_NAME) /usr/local/bin/
 
 run: ## Run the application
 	@echo "Running $(BINARY_NAME)..."
